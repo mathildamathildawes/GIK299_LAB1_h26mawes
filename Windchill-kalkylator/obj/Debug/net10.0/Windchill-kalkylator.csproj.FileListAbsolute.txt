@@ -1,0 +1,16 @@
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\bin\Debug\net10.0\Windchill-kalkylator.exe
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\bin\Debug\net10.0\Windchill-kalkylator.deps.json
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\bin\Debug\net10.0\Windchill-kalkylator.runtimeconfig.json
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\bin\Debug\net10.0\Windchill-kalkylator.dll
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\bin\Debug\net10.0\Windchill-kalkylator.pdb
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\obj\Debug\net10.0\Windchill-kalkylator.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\obj\Debug\net10.0\Windchill-kalkylator.AssemblyInfoInputs.cache
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\obj\Debug\net10.0\Windchill-kalkylator.AssemblyInfo.cs
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\obj\Debug\net10.0\Windchill-kalkylator.csproj.CoreCompileInputs.cache
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\obj\Debug\net10.0\Windchill-kalkylator.sourcelink.json
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\obj\Debug\net10.0\Windchill-kalkylator.dll
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\obj\Debug\net10.0\refint\Windchill-kalkylator.dll
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\obj\Debug\net10.0\Windchill-kalkylator.pdb
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\obj\Debug\net10.0\Windchill-kalkylator.genruntimeconfig.cache
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\obj\Debug\net10.0\ref\Windchill-kalkylator.dll
+C:\Users\mathi\OneDrive\Dokument\GIK299\GIK299_LAB1_h26mawes\Windchill-kalkylator\obj\Debug\net10.0\Windchil.07ACF60D.Up2Date
