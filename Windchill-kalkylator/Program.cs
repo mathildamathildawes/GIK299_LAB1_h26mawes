@@ -54,6 +54,7 @@ namespace Windchill_kalkylator
             // Reflektion : Spänannde att se hur det fungerar
             // i programmet. Att värderna kommer fram och 
             // ändras beroende på vart i koden jag kör ifrån.
+
             double windSpeedPow = Math.Pow(windSpeed, 0.16);
             windChillTemperature = 13.12 + 0.6215 * temperature - 11.37 * windSpeedPow + 0.3965 * temperature * windSpeedPow;
 
@@ -63,7 +64,24 @@ namespace Windchill_kalkylator
 
 
             // DEL 4 – KLASSIFICERING
-            // TODO: if-else-kedja ..
+
+            // Klassifierar de olika WCT graderna
+            if (windChillTemperature >= -25)
+            {
+                Console.WriteLine("Kallt... Klä på dig varma kläder och kom ihåg tossingarna, sockor och vinterskor.");
+            }
+            else if (windChillTemperature >= -35)
+            {
+                Console.WriteLine("Mycket kallt. Klä på dig massor av kläder. ULL är bra !");
+            }
+            else if (windChillTemperature >= -60)
+            {
+                Console.WriteLine("Risk för frostskada. Stanna inne !");
+            }
+            else 
+            {
+                Console.WriteLine("Stor risk för frostskada. NEJ ! GÅ INTE UT ! VA INNE OCH DRICK VARM CHOKLAD !");
+            }
         }
     }
 }

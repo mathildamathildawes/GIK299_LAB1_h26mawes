@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Windchill-kalkylator")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+58265fc1b399ff520490f4c429e535f80f3d4b44")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7b6cde0110215ad78c665a3d796d79837cae8e60")]
 [assembly: System.Reflection.AssemblyProductAttribute("Windchill-kalkylator")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Windchill-kalkylator")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
