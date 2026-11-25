@@ -57,10 +57,10 @@ namespace Windchill_kalkylator
 
             double windSpeedPow = Math.Pow(windSpeed, 0.16);
             windChillTemperature = 13.12 + 0.6215 * temperature - 11.37 * windSpeedPow + 0.3965 * temperature * windSpeedPow;
+           
 
 
-
-            Console.WriteLine($"Utifrån din information kommer det kännas som {windChillTemperature} °C ute nu.");
+            Console.WriteLine($"Utifrån din information kommer det kännas som {windChillTemperature.ToString("F1")} °C ute nu.");
 
 
             // DEL 4 – KLASSIFICERING
@@ -70,11 +70,11 @@ namespace Windchill_kalkylator
             {
                 Console.WriteLine("Kallt... Klä på dig varma kläder och kom ihåg tossingarna, sockor och vinterskor.");
             }
-            else if (windChillTemperature >= -35)
+            else if (windChillTemperature < -25 && windChillTemperature >= -35)
             {
                 Console.WriteLine("Mycket kallt. Klä på dig massor av kläder. ULL är bra !");
             }
-            else if (windChillTemperature >= -60)
+            else if (windChillTemperature < -35 && windChillTemperature >= -60)
             {
                 Console.WriteLine("Risk för frostskada. Stanna inne !");
             }
