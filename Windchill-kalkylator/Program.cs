@@ -11,66 +11,56 @@ namespace Windchill_kalkylator
             double windSpeed = 0;
             double windChillTemperature = 0;
             string windSpeedSufix;
-            string svarJaEllerNej;
 
-            // ----------------------------------------------------------------
-            // DEL 3 – MENY OCH LOOP
-            // TODO: Håll programmet igång med en while-loop som har en bool
-            //       som villkor.
-            // TODO: Skriv ut menyn och läs in användarens val.
-            // TODO: Hantera valet med en switch-sats. Ogiltigt val ska ge ett
-            //       felmeddelande och en ny chans.
-            // TIPS: Bygg del 1 nedan först. Lägg den sedan under rätt menyval.
-            //
-            // PUFF: Menyvalet du läser in med ReadLine() är en string, så du
-            //       kan jämföra direkt mot text i dina case. Ta bort // på raderna
-            //       nedan och bygg vidare med de delar som saknas.
-            //
+
+            // While med bool för hela programmet
             bool körProgram = true;
 
             while (körProgram)
             {
+                // Menyn
                 Console.WriteLine("\n------ MENY ------");
-                Console.WriteLine();
-                Console.WriteLine("1. Beräkna Wind Chilled-faktorn.");
-                Console.WriteLine("2. Avsluta program.");
-                Console.WriteLine();
-                Console.Write("Välj: ");
 
+                Console.WriteLine("\n1. Beräkna Wind Chilled-faktorn.");
+                Console.WriteLine("2. Avsluta program.");
+
+                Console.Write("\nVälj: ");
+
+                // Deklarerar en variabel för svaret på menyn
                 string choice = (Console.ReadLine());
             
                 switch (choice)
                 {
+                    // Programmet körs
                     case "1":
                         // Hämtar input från användaren, lägger in i variabeln och konverterar till int
-                        Console.WriteLine("Skriv in yttertemperaturen i °C:");
+                        Console.WriteLine("\nSkriv in yttertemperaturen i °C:");
                         temperature = Convert.ToDouble(Console.ReadLine());
 
                         // Frågar användaren om hen skriver in i km/h eller m/s
-                        Console.WriteLine("Vill du skriva vindhastigheten i km/h (tryck 1) eller m/s (tryck 2):");
+                        Console.WriteLine("\nVill du skriva vindhastigheten i km/h (tryck 1) eller m/s (tryck 2):");
                         windSpeedSufix = Console.ReadLine();
 
-                        //
+                        //While för att gå tillbaka om användaren skriver fel 
                         while (windSpeedSufix != "1" && windSpeedSufix != "2")
                         {
-                            Console.WriteLine("Fel, börja om");
-                            Console.WriteLine("Vill du skriva vindhastigheten i km/h (tryck 1) eller m/s (tryck 2):");
+                            Console.WriteLine("\nFel, börja om");
+                            Console.WriteLine("\nVill du skriva vindhastigheten i km/h (tryck 1) eller m/s (tryck 2):");
                             windSpeedSufix = Console.ReadLine();
                         }
 
                         // En if-sats som svarar och vill ha svar från användaren
                         if (windSpeedSufix == "1")
                         {
-                            Console.WriteLine("Skriv in vindhastigheten i km/h:");
+                            Console.WriteLine("\nSkriv in vindhastigheten i km/h:");
                             windSpeed = Convert.ToDouble(Console.ReadLine());
                         }
 
                         else if (windSpeedSufix == "2")
                         {
-                            Console.WriteLine("Skriv in vindhastigheten i m/s:");
+                            Console.WriteLine("\nSkriv in vindhastigheten i m/s:");
                             windSpeed = Convert.ToDouble(Console.ReadLine()) * 3.6;
                         }
-
 
                         // DEL 2 - DEBUGG (på rad 57)
                         // Testvärden: T = -5 och V = 8
@@ -85,50 +75,39 @@ namespace Windchill_kalkylator
                         double windSpeedPow = Math.Pow(windSpeed, 0.16);
                         windChillTemperature = 13.12 + 0.6215 * temperature - 11.37 * windSpeedPow + 0.3965 * temperature * windSpeedPow;
 
-                        Console.WriteLine($"Utifrån din information kommer det kännas som {windChillTemperature.ToString("F1")} °C ute nu.");
-
-                        // DEL 4 – KLASSIFICERING
+                        // Räknar ut WCT
+                        Console.WriteLine($"\nUtifrån din information kommer det kännas som {windChillTemperature.ToString("F1")} °C ute nu.");
 
                         // Klassifierar de olika WCT graderna
-                        if (windChillTemperature >= -25)
+                        if (windChillTemperature > -25)
                         {
-                            Console.WriteLine("Kallt... Klä på dig varma kläder och kom ihåg tossingarna, sockor och vinterskor.");
+                            Console.WriteLine("\nKallt... Klä på dig varma kläder och kom ihåg tossingarna, sockor och vinterskor.");
                         }
-                        else if (windChillTemperature < -25 && windChillTemperature >= -35)
+                        else if (windChillTemperature < -24 && windChillTemperature >= -35)
                         {
-                            Console.WriteLine("Mycket kallt. Klä på dig massor av kläder. ULL är bra ! MYCKET !");
+                            Console.WriteLine("\nMycket kallt. Klä på dig massor av kläder. ULL är bra ! MYCKET !");
                         }
-                        else if (windChillTemperature < -35 && windChillTemperature >= -60)
+                        else if (windChillTemperature < -34 && windChillTemperature >= -60)
                         {
-                            Console.WriteLine("Risk för frostskada. Stanna inne !");
+                            Console.WriteLine("\nRisk för frostskada. Stanna inne !");
                         }
                         else
                         {
-                            Console.WriteLine("Stor risk för frostskada. NEJ ! GÅ INTE UT ! VA INNE OCH DRICK VARM CHOKLAD !");
+                            Console.WriteLine("\nStor risk för frostskada. NEJ ! GÅ INTE UT ! VA INNE OCH DRICK VARM CHOKLAD !");
                         }
                         break;
 
+                    // Programmet avslutas
                     case "2":
-
+                        // Boolen blir false och programmet avslutas
                         körProgram = false;
-                        Console.WriteLine("Programmet avslutas. Tack för idag!");
+                        Console.WriteLine("\nProgrammet avslutas. Tack för idag ! :)");
                         break;
 
+                    // Whilen går om ifall att användaren skriver in ogiltigt svar i menyn
                     default:
-                        Console.WriteLine("Ogiltigt val, försök igen");
+                        Console.WriteLine("\nOgiltigt val, försök igen...");
                         break;
-                        //     // Vilket case behövs för att avsluta? Vad ska hända med
-                        //     // din bool då?
-
-                        //
-                        //     default:
-                        //         // Vad ska användaren få veta här?
-                        //         break;
-                        // }
-
-
-                        // DEL 1 – GRUNDLÄGGANDE BERÄKNING
-                        // TODO: läs in temperatur, vind ...
 
                 }
             }
