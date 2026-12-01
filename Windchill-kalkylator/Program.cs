@@ -10,59 +10,76 @@ namespace Windchill_kalkylator
             double temperature = 0;
             double windSpeed = 0;
             double windChillTemperature = 0;
-            string windSpeedSufix;
+            string windSpeedChoice;
 
+            Console.WriteLine("\n====== VÄLKOMMEN TILL WIND CHILLED KALKYLATORN ======");
 
             // While med bool för hela programmet
             bool körProgram = true;
 
             while (körProgram)
             {
-                // Menyn
+                // Menyn med val 
                 Console.WriteLine("\n------ MENY ------");
 
-                Console.WriteLine("\n1. Beräkna Wind Chilled-faktorn.");
+                Console.WriteLine("\n1. Beräkna Wind Chilled-faktorn (hur kallt det känns ute).");
                 Console.WriteLine("2. Avsluta program.");
 
                 Console.Write("\nVälj: ");
 
-                // Deklarerar en variabel för svaret på menyn
-                string choice = (Console.ReadLine());
+                // Deklarerar en variabel med input från valet i menyn
+                string choice = Console.ReadLine();
             
                 switch (choice)
                 {
                     // Programmet körs
                     case "1":
-                        // Hämtar input från användaren, lägger in i variabeln och konverterar till int
-                        Console.WriteLine("\nSkriv in yttertemperaturen i °C:");
-                        temperature = Convert.ToDouble(Console.ReadLine());
-
-                        // Frågar användaren om hen skriver in i km/h eller m/s
-                        Console.WriteLine("\nVill du skriva vindhastigheten i km/h (tryck 1) eller m/s (tryck 2):");
-                        windSpeedSufix = Console.ReadLine();
-
-                        //While för att gå tillbaka om användaren skriver fel 
-                        while (windSpeedSufix != "1" && windSpeedSufix != "2")
+                        // Hämtar input från användaren
+                        Console.Write("\nSkriv in yttertemperaturen i °C: ");
+                        // While ifall användaren skriver in med bokstäver. TryParse försöker konvertera men om det inte går ges ett nytt försök
+                        while (!double.TryParse(Console.ReadLine(), out temperature))
                         {
                             Console.WriteLine("\nFel, börja om");
-                            Console.WriteLine("\nVill du skriva vindhastigheten i km/h (tryck 1) eller m/s (tryck 2):");
-                            windSpeedSufix = Console.ReadLine();
+                            Console.Write("\nSkriv in yttertemperaturen (endast siffror): ");
+                        }
+
+                        // Frågar användaren om hen skriver in i km/h eller m/s
+                        Console.Write("\nVill du skriva vindhastigheten i km/h (tryck 1) eller m/s (tryck 2): ");
+                        windSpeedChoice = Console.ReadLine();
+
+                        //While för att gå tillbaka om användaren skriver fel 
+                        while (windSpeedChoice != "1" && windSpeedChoice != "2")
+                        {
+                            Console.WriteLine("\nFel, börja om");
+                            Console.Write("\nVill du skriva vindhastigheten i km/h (tryck 1) eller m/s (tryck 2) :");
+                            windSpeedChoice = Console.ReadLine();
                         }
 
                         // En if-sats som svarar och vill ha svar från användaren
-                        if (windSpeedSufix == "1")
+                        if (windSpeedChoice == "1")
                         {
-                            Console.WriteLine("\nSkriv in vindhastigheten i km/h:");
-                            windSpeed = Convert.ToDouble(Console.ReadLine());
+                            Console.Write("\nSkriv in vindhastigheten i km/h: ");
+                            // While ifall användaren skriver in med bokstäver. TryParse försöker konvertera men om det inte går ges ett nytt försök
+                            while (!double.TryParse(Console.ReadLine(), out windSpeed) || windSpeed < 0)
+                            {
+                                Console.WriteLine("\nFel, börja om");
+                                Console.Write("\nSkriv in vindhastigheten i km/h (endast siffror) :");
+                            }
                         }
 
-                        else if (windSpeedSufix == "2")
+                        else if (windSpeedChoice == "2")
                         {
-                            Console.WriteLine("\nSkriv in vindhastigheten i m/s:");
-                            windSpeed = Convert.ToDouble(Console.ReadLine()) * 3.6;
+                            Console.Write("\nSkriv in vindhastigheten i m/s: ");
+                            // While ifall användaren skriver in med bokstäver. TryParse försöker konvertera men om det inte går ges ett nytt försök
+                            while (!double.TryParse(Console.ReadLine(), out windSpeed) || windSpeed < 0)
+                            {
+                                Console.WriteLine("\nFel, börja om");
+                                Console.Write("\nSkriv in vindhastigheten i m/s (endast siffror): ");
+                            }
+                            windSpeed = windSpeed * 3.6;
                         }
 
-                        // DEL 2 - DEBUGG (på rad 57)
+                        // DEL 2 - DEBUGG (på rad 95, uträkningen av WCT)
                         // Testvärden: T = -5 och V = 8
                         // Locals både före och efter T : -5, för den behöver inte göras om
                         // Locals före : windSpeed : 28.8
@@ -73,9 +90,11 @@ namespace Windchill_kalkylator
 
                         // Deklarerar en variabel och tillför en Math.Pow
                         double windSpeedPow = Math.Pow(windSpeed, 0.16);
-                        windChillTemperature = 13.12 + 0.6215 * temperature - 11.37 * windSpeedPow + 0.3965 * temperature * windSpeedPow;
 
                         // Räknar ut WCT
+                        windChillTemperature = 13.12 + 0.6215 * temperature - 11.37 * windSpeedPow + 0.3965 * temperature * windSpeedPow;
+
+                        // Skriver ut WCT
                         Console.WriteLine($"\nUtifrån din information kommer det kännas som {windChillTemperature.ToString("F1")} °C ute nu.");
 
                         // Klassifierar de olika WCT graderna
@@ -83,11 +102,11 @@ namespace Windchill_kalkylator
                         {
                             Console.WriteLine("\nKallt... Klä på dig varma kläder och kom ihåg tossingarna, sockor och vinterskor.");
                         }
-                        else if (windChillTemperature < -24 && windChillTemperature >= -35)
+                        else if (windChillTemperature <= -25 && windChillTemperature >= -35)
                         {
                             Console.WriteLine("\nMycket kallt. Klä på dig massor av kläder. ULL är bra ! MYCKET !");
                         }
-                        else if (windChillTemperature < -34 && windChillTemperature >= -60)
+                        else if (windChillTemperature <= -35 && windChillTemperature >= -60)
                         {
                             Console.WriteLine("\nRisk för frostskada. Stanna inne !");
                         }
