@@ -51,7 +51,7 @@ namespace Windchill_kalkylator
                         while (windSpeedChoice != "1" && windSpeedChoice != "2")
                         {
                             Console.WriteLine("\nFel, börja om");
-                            Console.Write("\nVill du skriva vindhastigheten i km/h (tryck 1) eller m/s (tryck 2) :");
+                            Console.Write("\nVill du skriva vindhastigheten i km/h (tryck 1) eller m/s (tryck 2): ");
                             windSpeedChoice = Console.ReadLine();
                         }
 
@@ -63,7 +63,7 @@ namespace Windchill_kalkylator
                             while (!double.TryParse(Console.ReadLine(), out windSpeed) || windSpeed < 0)
                             {
                                 Console.WriteLine("\nFel, börja om");
-                                Console.Write("\nSkriv in vindhastigheten i km/h (endast siffror) :");
+                                Console.Write("\nSkriv in vindhastigheten i km/h (endast siffror): ");
                             }
                         }
 
